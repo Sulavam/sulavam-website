@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta http-equiv="Cache-Control" content="max-age=3600, public">
+<title>Kosher Optics | Your Vision, Perfected.</title>
+
+<link rel="canonical" href="https://kosheropticstechnology.com/">
+
+<link rel="icon" href="/favicon.ico?v=2025-09-13" sizes="any">
+<link rel="icon" type="image/png" href="/icons/favicon-32x32.png?v=2025-09-13" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2025-09-13">
+
+<link rel="manifest" href="/manifest.json">
+
+<meta property="og:title" content="Kosher Optics | Your Vision, Perfected.">
+<meta property="og:description" content="Where cutting-edge technology meets bespoke eyewear. Discover our journey of impact and find a location near you.">
+<meta property="og:image" content="https://www.kosheroptics.com/images/logo-preview.png">
+<meta property="og:url" content="https://www.kosheroptics.com">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kosher Optics | Your Vision, Perfected.">
+<meta name="twitter:description" content="Where cutting-edge technology meets bespoke eyewear. Discover our journey of impact and find a location near you.">
+<meta name="twitter:image" content="https://www.kosheroptics.com/images/logo-preview.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+<script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" decoding="async"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" decoding="async"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" decoding="async"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" decoding="async"></script>
+<script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js" decoding="async"></script>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" decoding="async"></script>
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js" decoding="async"></script>
+<style>
+      /* --- OPTIMIZATION & RESPONSIVENESS FIXES --- */
+      html, body {
+          font-family: 'Inter', sans-serif;
+          background-color: #fff7ed; /* Light Orange */
+          color: #4b5563; /* Default text color */
+          overflow-x: hidden; /* CRITICAL FIX: Prevents horizontal scroll and content shifting on swipe */
+          -webkit-font-smoothing: antialiased; /* Smoother fonts */
+          -moz-osx-font-smoothing: grayscale;
+      }
+      /* Ensure no element can break the viewport width */
+      * {
+          max-width: 100%;
+          box-sizing: border-box;
+      }
+      /* --- ORIGINAL CUSTOM STYLES (Retained for functionality) --- */
+      #map {
+          height: 450px; /* Adjusted height for better mobile view */
+          width: 100%;
+          border-radius: 0.75rem;
+          z-index: 10;
+      }
+      @media (min-width: 768px) {
+        #map { height: 500px; }
+      }
+      #tech-3d-container {
+          width: 100%;
+          height: 400px;
+          cursor: grab;
+      }
+      #location-list::-webkit-scrollbar, #store-list::-webkit-scrollbar { width: 8px; }
+      #location-list::-webkit-scrollbar-track, #store-list::-webkit-scrollbar-track { background: #f3f4f6; border-radius: 10px; }
+      #location-list::-webkit-scrollbar-thumb, #store-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+      #location-list::-webkit-scrollbar-thumb:hover, #store-list::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+      /* --- MAP UI FIX --- */
+      /* This style is for the old popup button, which is no longer used, but kept for reference */
+      .leaflet-popup-content a {
+          display: inline-block; margin-top: 8px; padding: 6px 12px;
+          background-color: #f97316; color: white; text-decoration: none; /* Orange Button */
+          border-radius: 6px; font-weight: 500; transition: background-color 0.3s;
+      }
+      .leaflet-popup-content a:hover { background-color: #ea580c; } /* Darker Orange on hover */
+
+      #directions-panel.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* --- END MAP UI FIX --- */
+
+      .service-card, .impact-card, .ripple-effect {
+          position: relative; overflow: hidden;
+      }
+      .service-card::before {
+          content: ''; position: absolute; top: 50%; left: 50%;
+          width: 0; height: 0;
+          background: radial-gradient(circle, var(--glow-color, #f97316) 0%, transparent 70%);
+          opacity: 0; border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+          z-index: 0;
+      }
+      .service-card:hover::before { width: 250px; height: 250px; opacity: 0.15; }
+      .service-card > *, .impact-card > * { position: relative; z-index: 1; }
+
+      .text-glow-orange { text-shadow: 0 0 10px rgba(249, 115, 22, 0.3); }
+      .text-glow-impact-orange { text-shadow: 0 0 8px rgba(249, 115, 22, 0.5); }
+      .text-glow-impact-pink { text-shadow: 0 0 8px rgba(236, 72, 153, 0.5); }
+      .text-glow-impact-teal { text-shadow: 0 0 8px rgba(20, 184, 166, 0.5); }
+      .text-glow-impact-purple { text-shadow: 0 0 8px rgba(168, 85, 247, 0.5); }
+
+      .typed-cursor {
+          color: #f97316; text-shadow: 0 0 8px rgba(249, 115, 22, 0.8);
+          animation: typedjsBlink 0.7s infinite;
+      }
+      @keyframes typedjsBlink { 50% { opacity: 0.0; } }
+
+      .ripple {
+          position: absolute;
+          border-radius: 50%;
+          background-color: rgba(255, 255, 255, 0.6);
+          transform: scale(0);
+          animation: ripple-effect 0.6s linear;
+          pointer-events: none;
+      }
+      @keyframes ripple-effect {
+          to {
+              transform: scale(4);
+              opacity: 0;
+          }
+      }
+      #form-success-toast {
+          transition: opacity 0.5s, transform 0.5s;
+      }
+      .section-animate {
+          opacity: 0;
+          transform: translateY(60px);
+          transition:
+              opacity 0.7s cubic-bezier(.22,.68,.61,.98),
+              transform 0.7s cubic-bezier(.22,.68,.61,.98);
+          will-change: opacity, transform;
+      }
+      .section-animate.visible {
+          opacity: 1;
+          transform: none;
+      }
+      #background-bubbles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: -10;
+        overflow: hidden;
+      }
+      .bubble {
+        position: absolute;
+        bottom: -150px;
+        background-color: rgba(251, 146, 60, 0.15);
+        border-radius: 50%;
+        animation: rise 25s infinite ease-in;
+      }
+      .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 20s; }
+      .bubble:nth-child(2) { width: 20px; height: 20px; left: 20%; animation-duration: 30s; animation-delay: 2s; }
+      .bubble:nth-child(3) { width: 50px; height: 50px; left: 35%; animation-duration: 15s; }
+      .bubble:nth-child(4) { width: 80px; height: 80px; left: 50%; animation-duration: 22s; animation-delay: 4s; }
+      .bubble:nth-child(5) { width: 35px; height: 35px; left: 55%; animation-duration: 28s; }
+      .bubble:nth-child(6) { width: 45px; height: 45px; left: 65%; animation-duration: 18s; animation-delay: 1s; }
+      .bubble:nth-child(7) { width: 60px; height: 60px; left: 75%; animation-duration: 24s; }
+      .bubble:nth-child(8) { width: 25px; height: 25px; left: 80%; animation-duration: 35s; animation-delay: 3s; }
+      .bubble:nth-child(9) { width: 15px; height: 15px; left: 70%; animation-duration: 19s; }
+      .bubble:nth-child(10) { width: 90px; height: 90px; left: 25%; animation-duration: 21s; animation-delay: 5s; }
+
+      @keyframes rise {
+        0% { transform: translateY(0) translateX(0); opacity: 1; }
+        50% { transform: translateX(5vw); }
+        100% { transform: translateY(-120vh) translateX(-5vw); opacity: 0; }
+      }
+
+      #impact-connector-line { pointer-events: none; }
+      .impact-card-dynamic { position: relative; z-index: 10; }
+      .goal-card-bg-shape {
+          content: '';
+          position: absolute;
+          top: -50%;
+          left: -25%;
+          width: 200%;
+          height: 200%;
+          background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 60%);
+          animation: rotate-slow 40s linear infinite;
+          z-index: 0;
+      }
+      @keyframes rotate-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+      }
+
+      .my-swiper .swiper-wrapper {
+        transition-timing-function: linear;
+      }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Kosher Optics Technology Private Limited",
+  "url": "https://kosheropticstechnology.com/",
+  "logo": "https://kosheropticstechnology.com/favicon.ico?v=2025-09-13",
+  "sameAs": [
+    "https://www.linkedin.com/company/kosheroptics/",
+    "https://www.instagram.com/kosheroptics/",
+    "https://www.facebook.com/kosheroptics/"
+  ]
+}
+</script>
+</head>
+<body class="bg-orange-50 text-gray-800">
+
+<div id="background-bubbles">
+  <div class="bubble"></div> <div class="bubble"></div> <div class="bubble"></div> <div class="bubble"></div> <div class="bubble"></div>
+  <div class="bubble"></div> <div class="bubble"></div> <div class="bubble"></div> <div class="bubble"></div> <div class="bubble"></div>
+</div>
+
+<header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+<nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center space-x-3">
+<img alt="Kosher Optics Logo" class="h-10 w-10 rounded-full border-2 border-orange-600" src="./images/logo.jpg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/40x40/f3f4f6/4b5563?text=KO';">
+<span class="text-xl font-bold text-gray-900">Kosher Optics</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-gray-600 hover:text-orange-600 transition-colors" href="#home">Home</a>
+<a class="text-gray-600 hover:text-orange-600 transition-colors" href="#about">About</a>
+<a class="text-gray-600 hover:text-orange-600 transition-colors" href="#services">Services</a>
+<a class="text-gray-600 hover:text-orange-600 transition-colors" href="#impact">Our Impact</a>
+<a class="text-gray-600 hover:text-orange-600 transition-colors" href="#locations">Locations</a>
+<a class="ripple-effect bg-orange-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-all hover:scale-105 shadow-md hover:shadow-lg hover:shadow-orange-600/40" href="#contact">Contact</a>
+</div>
+<button class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100" id="mobile-menu-button" aria-label="Open mobile menu">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</nav>
+<div class="hidden md:hidden px-6 pb-4 space-y-2 bg-white" id="mobile-menu">
+<a class="block text-gray-600 hover:text-orange-600 p-2 rounded-md hover:bg-gray-50" href="#home">Home</a>
+<a class="block text-gray-600 hover:text-orange-600 p-2 rounded-md hover:bg-gray-50" href="#about">About</a>
+<a class="block text-gray-600 hover:text-orange-600 p-2 rounded-md hover:bg-gray-50" href="#services">Services</a>
+<a class="block text-gray-600 hover:text-orange-600 p-2 rounded-md hover:bg-gray-50" href="#impact">Our Impact</a>
+<a class="block text-gray-600 hover:text-orange-600 p-2 rounded-md hover:bg-gray-50" href="#locations">Locations</a>
+<a class="ripple-effect block bg-orange-600 text-white px-4 py-2 mt-2 rounded-lg hover:bg-orange-700 w-full text-center" href="#contact">Contact</a>
+</div>
+</header>
+
+<main>
+
+<section id="home" class="relative flex items-end justify-start h-screen overflow-hidden">
+  <video src="videos/hero-video.mp4" autoplay loop muted playsinline class="absolute z-0 w-full h-full object-cover hero-video"></video>
+  <div class="absolute inset-0 bg-black/5 z-10"></div>
+  <div class="relative container p-8 md:p-12 text-left z-20">
+    <div id="home-text" class="max-w-xl">
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white drop-shadow-lg">
+        Your Vision, <span class="text-orange-400">Perfected.</span>
+      </h1>
+      <p class="mt-4 text-lg md:text-xl text-gray-100 drop-shadow">
+        Where cutting-edge technology meets bespoke eyewear.
+      </p>
+      <a href="#services" class="mt-8 inline-block px-8 py-3 bg-orange-600 text-white font-semibold rounded-full shadow-lg hover:bg-orange-700 transition hover:scale-105">
+        Explore Our Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-video { filter: contrast(1.15) brightness(1.08) saturate(1.2); }
+</style>
+
+<section class="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-orange-50 via-white to-orange-50" id="about">
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="bg-gradient-to-r from-orange-50 via-red-50 to-yellow-50 animate-gradient-slow w-full h-full opacity-60"></div>
+    <div class="floating-particles"></div>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center max-w-4xl mx-auto mb-16 md:mb-20 fade-element">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
+        About <span class="text-orange-600">Kosher Optics</span>
+      </h2>
+      <p class="mt-6 text-lg md:text-xl text-gray-600 leading-relaxed">
+        Our story, vision, and mission define who we are and how we shape the future of eye care.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 md:gap-10">
+      <div class="info-card card-orange rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 p-8 md:p-10 flex flex-col justify-between h-full opacity-0 transform scale-95 translate-y-10 hover:-translate-y-3 hover:scale-105 fade-element text-center">
+        <div>
+            <div class="mx-auto w-48 h-48 md:w-60 md:h-60 mb-6 rounded-full border-4 border-white shadow-lg overflow-hidden flex items-center justify-center bg-orange-100">
+                <lottie-player src="animations/Successful target.json" background="transparent" speed="1" style="width: 220px; height: 220px;" loop autoplay></lottie-player>
+            </div>
+            <h3 class="text-2xl font-semibold text-gray-900 mb-4">Company Overview</h3>
+          <p class="text-gray-800 leading-relaxed text-base md:text-lg text-left">
+            <strong>Kosher Optics Technology Private Limited</strong>, established on <strong>5th October 2020</strong>, specialises in the manufacture of <strong>Optical Lenses, EyeGlasses, and Intraocular Lenses</strong>. Registered under <strong>CIN: U33201DL2020PTC370914</strong>, Kosher Optics has emerged as a trusted leader, committed to quality, innovation, and customer-centric solutions in the optical industry.
+          </p>
+        </div>
+      </div>
+      <div class="info-card card-orange rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 p-8 md:p-10 flex flex-col justify-between h-full opacity-0 transform scale-95 translate-y-10 hover:-translate-y-3 hover:scale-105 fade-element delay-200 text-center">
+        <div>
+            <div class="mx-auto w-48 h-48 md:w-60 md:h-60 mb-6 rounded-full border-4 border-white shadow-lg overflow-hidden flex items-center justify-center bg-orange-100">
+                <lottie-player src="animations/Ai-powered marketing tools abstract.json" background="transparent" speed="1" style="width: 220px; height: 220px;" loop autoplay></lottie-player>
+            </div>
+            <h3 class="text-2xl font-semibold text-gray-900 mb-4">Mission</h3>
+          <p class="text-gray-800 leading-relaxed text-base md:text-lg text-left">
+            To deliver high-quality optical products tailored to individual needs, powered by innovation and customer-first service. We aim to build long-term, mutually beneficial partnerships with retailers and eye hospitals, making premium eye care accessible and sustainable.
+          </p>
+        </div>
+      </div>
+      <div class="info-card card-orange rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 p-8 md:p-10 flex flex-col justify-between h-full opacity-0 transform scale-95 translate-y-10 hover:-translate-y-3 hover:scale-105 fade-element delay-400 text-center">
+        <div>
+            <div class="mx-auto w-48 h-48 md:w-60 md:h-60 mb-6 rounded-full border-4 border-white shadow-lg overflow-hidden flex items-center justify-center bg-orange-100">
+                <lottie-player src="animations/Live chatbot.json" background="transparent" speed="1" style="width: 240px; height: 240px;" loop autoplay></lottie-player>
+            </div>
+            <h3 class="text-2xl font-semibold text-gray-900 mb-4">Vision</h3>
+          <p class="text-gray-800 leading-relaxed text-base md:text-lg text-left">
+            To revolutionize the optical industry by providing technologically advanced, customizable, and affordable eyewear solutions that enhance vision and improve lives across communities.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 flex flex-col md:grid md:grid-cols-3 md:gap-10 items-center card-orange rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 p-8 md:p-12 opacity-0 transform scale-95 translate-y-10 info-card hover:scale-105 fade-element delay-600">
+      <div class="flex justify-center md:col-span-1 mb-6 md:mb-0">
+        <div class="w-60 h-60 md:w-72 md:h-72 rounded-full border-4 border-white shadow-xl overflow-hidden flex items-center justify-center bg-orange-100 flex-shrink-0">
+            <lottie-player src="animations/Sign a document.json" background="transparent" speed="1" style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+        </div>
+      </div>
+      <div class="md:col-span-2 text-center md:text-left">
+        <h3 class="text-3xl font-bold text-gray-900">A Note From Our Founder</h3>
+        <p class="mt-4 text-gray-700 italic leading-relaxed text-base md:text-lg" style="overflow-wrap: break-word;">
+          "From day one, our goal has been to blend precision with purpose. We saw a need not just for clearer vision, but for a more accessible and reliable way to achieve it. At Kosher Optics, we are more than just manufacturers; we are partners in sight, dedicated to empowering communities through innovation and unwavering quality. Thank you for trusting us with your vision."
+        </p>
+        <div class="mt-6">
+          <p class="text-xl font-semibold text-gray-900">Samar Mahapatro</p>
+          <p class="text-orange-800 font-medium">Founder & CEO, Kosher Optics</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-16 md:mt-24 card-orange rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 p-8 md:p-12 opacity-0 transform scale-95 translate-y-10 info-card hover:scale-105 fade-element delay-800">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="bg-orange-200 text-orange-700 p-4 rounded-xl text-3xl shadow-sm animate-spin-slow">⚙️</div>
+        <h3 class="text-3xl font-semibold text-gray-900">What We Do</h3>
+      </div>
+      <ul class="grid md:grid-cols-2 gap-6 md:gap-8 text-gray-800">
+        <li class="tile-orange p-6 rounded-lg shadow-sm hover:shadow-xl transition fade-element delay-1000">
+          <strong>High-Quality Optical Products</strong><br> Engineered for clarity, durability, and comfort.
+        </li>
+        <li class="tile-orange p-6 rounded-lg shadow-sm hover:shadow-xl transition fade-element delay-1200">
+          <strong>Custom Tailoring</strong><br> Personalized lens solutions designed to meet specific prescriptions and preferences.
+        </li>
+        <li class="tile-orange p-6 rounded-lg shadow-sm hover:shadow-xl transition fade-element delay-1400">
+          <strong>Advanced Technology</strong><br> Integrating the latest innovations in optics for better accuracy and faster delivery.
+        </li>
+        <li class="tile-orange p-6 rounded-lg shadow-sm hover:shadow-xl transition fade-element delay-1600">
+          <strong>B2B Collaboration</strong><br> Partnering with retailers and eye hospitals to create a seamless, value-driven supply chain.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .card-orange { background: linear-gradient(135deg, #fff7ed, #fed7aa); }
+  .tile-orange { background: linear-gradient(135deg, #fffaf0, #ffedd5); }
+  .info-card { will-change: opacity, transform; }
+  .info-card.visible { opacity: 1 !important; transform: scale(1) translateY(0) !important; }
+  .fade-element { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+  .fade-element.visible { opacity: 1; transform: translateY(0); }
+  .info-card:hover, .tile-orange:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 15px 30px rgba(234, 88, 12, 0.25); }
+  @keyframes bounce-slow { 0%, 100% { transform: translateY(0);} 50% { transform: translateY(-5px);} }
+  @keyframes pulse-slow { 0%,100% { transform: scale(1);} 50% { transform: scale(1.05);} }
+  @keyframes wiggle-slow {0%,100%{transform:rotate(0);}25%{transform:rotate(-3deg);}75%{transform:rotate(3deg);} }
+  @keyframes spin-slow {0%{transform:rotate(0);}100%{transform:rotate(360deg);} }
+  @keyframes gradient-slow {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;} }
+  .animate-bounce-slow {animation: bounce-slow 3s infinite;} 
+  .animate-pulse-slow {animation: pulse-slow 4s infinite;} 
+  .animate-wiggle-slow {animation: wiggle-slow 6s infinite;} 
+  .animate-spin-slow {animation: spin-slow 15s linear infinite;} 
+  .animate-gradient-slow { background-size: 200% 200%; animation: gradient-slow 20s ease infinite; }
+  .floating-particles::before, .floating-particles::after {
+    content: ""; position: absolute; width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%); border-radius: 50%;
+    animation: float 25s linear infinite;
+  }
+  .floating-particles::after { width: 350px; height: 350px; top: 60%; left: 65%; animation-duration: 30s; }
+  @keyframes float {0%{transform:translateY(0) translateX(0);}50%{transform:translateY(-60px) translateX(60px);}100%{transform:translateY(0) translateX(0);} }
+</style>
+
+<section class="relative py-16 md:py-24 bg-orange-50/50" id="services">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900">Our <span class="text-orange-600">Products & Services</span></h2>
+      <p class="mt-4 text-lg text-gray-600">A comprehensive listing of our offerings under each vertical to serve communities better.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+        <div class="aspect-video bg-gray-200 overflow-hidden">
+            <img src="services/hospital-retail.jpg" alt="Hospital Retail Eyewear Display" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Hospital Retail</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">Hospital-based retail outlets offering premium optical products and eye-care services to patients, visitors, and healthcare professionals.</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Prescription Eyeglasses & Sunglasses</li> <li>Intraocular Lenses</li> <li>Contact Lenses</li> <li>Eye-care Accessories</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+        <div class="aspect-video bg-gray-200 overflow-hidden">
+            <img src="services/vision-centre.jpg" alt="Netrika Vision Centre" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Vision Centre – Netrika Vision Centre</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">Community-level primary eye care hubs focused on semi-urban and rural outreach.</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Vision Screening</li> <li>Refractive Error Correction</li> <li>Referrals for Specialised Treatment</li> <li>Affordable Spectacles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+          <div class="aspect-video bg-gray-200 overflow-hidden">
+            <img src="services/gov-partnerships.jpg" alt="Government Partnership Initiative" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Government Partnerships</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">Collaborative initiatives with government health bodies to deliver large-scale eye health programmes.</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>School Vision Screening Programs</li> <li>Awareness Campaigns</li> <li>Integration with National Health Schemes</li> <li>Public Health Distribution of Eyewear</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+          <div class="aspect-video bg-gray-200 overflow-hidden">
+            <img src="services/outreach-camps.jpg" alt="Community Outreach Eye Checkup Camp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Community Outreach Camps</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">Targeted outreach to underserved communities through mobile eye screening units and affordable solutions.</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Mobile Eye Screening Units</li> <li>Free or Subsidised Spectacles</li> <li>On-Site Vision Correction</li> <li>Community Health Awareness Drives</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+          <div class="aspect-video bg-gray-200 overflow-hidden">
+            <img src="services/lenslab.jpg" alt="Precision Lens Manufacturing at LensLab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">LensLab</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">A specialised laboratory dedicated to precision lens manufacturing and customised optical solutions.</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Precision Lens Manufacturing</li> <li>Customised Optical Solutions</li> <li>Advanced Quality Control</li> <li>Faster Delivery Timelines</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+          <div class="aspect-video bg-gray-200 overflow-hidden">
+            <img src="services/ecommerce.jpg" alt="E-Commerce Platform for Eyewear" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">E-Commerce Platform</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">Our digital platform that enables customers to browse, customize, and purchase eyewear conveniently from anywhere.</p>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Wide Range of Eyewear Products</li> <li>AR Try-On Experience</li> <li>Secure Online Payments</li> <li>Home Delivery Services</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 md:py-24 bg-gradient-to-r from-orange-50 via-orange-100 to-orange-50 overflow-hidden" id="impact">
+  <div class="container mx-auto px-6 relative">
+    <div class="text-center mb-16 md:mb-20">
+      <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-orange-500 via-red-500 to-purple-500 bg-clip-text text-transparent drop-shadow-sm">Our Journey of Impact</h2>
+      <p class="mt-4 text-lg text-gray-700 max-w-4xl mx-auto min-h-[56px] md:min-h-[28px]">
+        <span id="impact-subtitle"></span>
+      </p>
+    </div>
+    <svg id="impact-connector-line" class="absolute top-0 left-0 w-full h-full z-0 hidden lg:block" preserveAspectRatio="none">
+        <path id="impact-path" d="" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="10 5"></path>
+    </svg>
+    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+      <div id="card-haryana" class="impact-card-dynamic bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-700 transition-transform hover:scale-105 flex flex-col justify-between">
+        <div>
+          <img src="states/haryana-logo.png" alt="Haryana Logo" class="h-28 w-28 mx-auto mb-4 rounded-full shadow-md object-contain bg-white p-2" loading="lazy" decoding="async">
+          <h3 class="text-2xl font-bold text-orange-400">Haryana</h3>
+          <p class="mt-2 text-gray-300">Consistent delivery of eyewear solutions to healthcare networks.</p>
+        </div>
+        <div class="mt-6 pt-6 border-t border-gray-700">
+              <p class="text-gray-400 text-sm font-semibold tracking-wider">CURRENTLY SUPPLYING</p>
+              <p class="text-4xl md:text-5xl font-extrabold text-white text-glow-impact-orange" data-target="300000">0</p>
+              <p class="text-gray-300 font-medium">Eyeglasses</p>
+        </div>
+      </div>
+      <div id="card-wb" class="impact-card-dynamic bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-700 transition-transform hover:scale-105 flex flex-col justify-between lg:mt-24">
+        <div>
+          <img src="states/westbengal-logo.png" alt="West Bengal Logo" class="h-28 w-28 mx-auto mb-4 rounded-full shadow-md object-contain bg-white p-2" loading="lazy" decoding="async">
+          <h3 class="text-2xl font-bold text-pink-400">West Bengal</h3>
+          <p class="mt-2 text-gray-300">Expanding optical services with outreach and innovation.</p>
+        </div>
+        <div class="mt-6 pt-6 border-t border-gray-700">
+              <p class="text-gray-400 text-sm font-semibold tracking-wider">CURRENTLY SUPPLYING</p>
+              <p class="text-4xl md:text-5xl font-extrabold text-white text-glow-impact-pink" data-target="33000">0</p>
+              <p class="text-gray-300 font-medium">Eyeglasses</p>
+        </div>
+      </div>
+      <div id="card-punjab" class="impact-card-dynamic bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-700 transition-transform hover:scale-105 flex flex-col justify-between">
+        <div>
+          <img src="states/punjab-logo.png" alt="Punjab Logo" class="h-28 w-28 mx-auto mb-4 rounded-full shadow-md object-contain bg-white p-2" loading="lazy" decoding="async">
+          <h3 class="text-2xl font-bold text-teal-400">Punjab</h3>
+          <p class="mt-2 text-gray-300">Supporting rural and urban populations with quality eyewear.</p>
+        </div>
+        <div class="mt-6 pt-6 border-t border-gray-700">
+              <p class="text-gray-400 text-sm font-semibold tracking-wider">CURRENTLY SUPPLYING</p>
+              <p class="text-4xl md:text-5xl font-extrabold text-white text-glow-impact-teal" data-target="25000">0</p>
+              <p class="text-gray-300 font-medium">Eyeglasses</p>
+        </div>
+      </div>
+      <div id="card-odisha" class="impact-card-dynamic bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-700 transition-transform hover:scale-105 flex flex-col justify-between lg:mt-24">
+        <div>
+          <img src="states/odisha-logo.png" alt="Odisha Logo" class="h-28 w-28 mx-auto mb-4 rounded-full shadow-md object-contain bg-white p-2" loading="lazy" decoding="async">
+          <h3 class="text-2xl font-bold text-purple-400">Odisha</h3>
+          <p class="mt-2 text-gray-300">Most preferred supplier in Odisha. Previously supplied 150,000 eyeglasses to rural and urban communities  </p>
+        </div>
+        <div class="mt-6 pt-6 border-t border-gray-700">
+              <p class="text-gray-400 text-sm font-semibold tracking-wider">PREVIOUSLY SUPPLIED</p>
+              <p class="text-4xl md:text-5xl font-extrabold text-white text-glow-impact-purple" data-target="150000">0</p>
+              <p class="text-gray-300 font-medium">Eyeglasses</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-20 relative z-10">
+        <div class="impact-card bg-gradient-to-br from-orange-600 to-red-600 p-8 md:p-12 rounded-2xl shadow-2xl text-center overflow-hidden">
+            <div class="goal-card-bg-shape"></div>
+            <div class="relative z-10">
+                <p class="text-lg text-orange-200 font-semibold uppercase tracking-wider">Our Achievement Goal</p>
+                <p class="text-5xl md:text-6xl font-extrabold text-white mt-2" data-target="8000000">0</p>
+                <p class="text-orange-100 mt-2 max-w-3xl mx-auto">Over the next two years, we are set to supply 8,000,000 eyeglasses, ensuring accessibility and better vision for millions.</p>
+            </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="feature-banner" class="py-16 md:py-20 bg-gray-900 text-white">
+    <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-glow-orange">The Future of Kosher Optics</h2>
+                <p class="mt-4 text-lg text-gray-300">We're constantly innovating. Here's a glimpse of what's coming next to enhance your vision experience.</p>
+                <ul class="mt-8 space-y-4">
+                    <li class="future-feature-item flex items-start gap-4">
+                        <div class="bg-orange-600/20 text-orange-400 rounded-full p-3 flex-shrink-0 mt-1"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div>
+                        <div><h4 class="font-semibold text-white text-lg">Full E-commerce Store</h4><p class="text-gray-400">Browse and buy our entire collection online.</p></div>
+                    </li>
+                    <li class="future-feature-item flex items-start gap-4">
+                        <div class="bg-orange-600/20 text-orange-400 rounded-full p-3 flex-shrink-0 mt-1"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                        <div><h4 class="font-semibold text-white text-lg">Live AR Virtual Try-On</h4><p class="text-gray-400">Use your camera to see how frames look in real-time.</p></div>
+                    </li>
+                     <li class="future-feature-item flex items-start gap-4">
+                        <div class="bg-orange-600/20 text-orange-400 rounded-full p-3 flex-shrink-0 mt-1"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.06 1.94L12 3.87L14.94 1.94L12 0L9.06 1.94z M12 20.13L9.06 22.06L12 24L14.94 22.06L12 20.13z M3.87 9.06L1.94 12L3.87 14.94L0 12L3.87 9.06z M20.13 9.06L22.06 12L20.13 14.94L24 12L20.13 9.06z M12 6.87A5.13 5.13 0 1 0 12 17.13A5.13 5.13 0 0 0 12 6.87z"></path></svg></div>
+                        <div><h4 class="font-semibold text-white text-lg">AI-Powered Frame Recommendations</h4><p class="text-gray-400">Get personalized style suggestions based on your face shape.</p></div>
+                    </li>
+                </ul>
+            </div>
+            <div id="feature-lottie-container" class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-4 shadow-2xl border border-gray-700">
+                <lottie-player src="animations/mobile_animation.json" background="transparent" speed="1" style="width: 100%; max-width: 500px; height: auto; margin: auto;" loop autoplay></lottie-player>
+           </div>
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="py-16 md:py-24 bg-orange-50/50">
+    <div class="container mx-auto px-6">
+        <div id="gallery-header" class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 text-glow-orange">Our Gallery</h2>
+            <p class="mt-4 text-lg text-gray-600">A Glimpse Into Our World</p>
+        </div>
+        <div class="swiper my-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="gallery/image-1.jpg" alt="Gallery image 1" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-2.jpg" alt="Gallery image 2" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-3.jpg" alt="Gallery image 3" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-4.jpg" alt="Gallery image 4" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-5.jpg" alt="Gallery image 5" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-6.jpg" alt="Gallery image 6" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-7.jpg" alt="Gallery image 7" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-8.jpg" alt="Gallery image 8" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-9.jpg" alt="Gallery image 9" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-10.jpg" alt="Gallery image 10" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-11.jpg" alt="Gallery image 11" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-12.jpg" alt="Gallery image 12" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-13.jpg" alt="Gallery image 13" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-14.jpg" alt="Gallery image 14" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-15.jpg" alt="Gallery image 15" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+                <div class="swiper-slide"><img src="gallery/image-16.jpg" alt="Gallery image 16" class="w-full h-full object-cover rounded-lg" loading="lazy" decoding="async"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="locations" class="relative py-16 md:py-24 bg-orange-50/50 overflow-hidden">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900">Find Us Across India</h2>
+      <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Locate Kosher Optics stores and partners in real-time with our interactive map and store directory.</p>
+    </div>
+    <div class="flex flex-col md:grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl shadow-lg p-6 max-h-[450px] md:max-h-[500px] overflow-y-auto">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Locations</h3>
+        <ul id="store-list" class="space-y-4 text-left"></ul>
+      </div>
+      <div class="md:col-span-2 relative">
+        <div id="map" class="w-full rounded-2xl shadow-lg"></div>
+        <div id="directions-panel" class="absolute bottom-4 left-4 bg-white p-4 rounded-lg shadow-2xl z-[1000] w-11/12 max-w-sm hidden transition-all duration-300 ease-in-out transform translate-y-4 opacity-0" role="dialog" aria-modal="true" aria-labelledby="directions-name">
+            <button id="close-directions" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800 text-2xl leading-none" aria-label="Close directions panel">
+                ×
+            </button>
+            <h4 id="directions-name" class="font-bold text-lg text-gray-900 pr-6"></h4>
+            <p id="directions-address" class="text-sm text-gray-600 my-2"></p>
+            <a id="directions-link" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-orange-700 transition">
+                Get Directions
+            </a>
+        </div>
+        </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-gray-900 text-gray-400 relative overflow-hidden py-16" id="contact">
+    <div class="absolute inset-0 z-0 flex items-center justify-center">
+        <span class="text-8xl sm:text-9xl md:text-[12rem] font-extrabold text-white/5 select-none">Kosher Optics</span>
+    </div>
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            <div class="footer-col lg:col-span-2">
+                <h3 class="text-2xl font-bold text-white mb-4">Kosher Optics</h3>
+                <p class="mb-6 max-w-xs">Your look instantly with our real-time, cutting-edge tech and affordability.</p>
+                <form class="flex">
+                    <input type="email" placeholder="Your e-mail" class="bg-gray-800 border border-gray-700 text-white rounded-l-lg py-2 px-4 w-full focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2 px-4 rounded-r-lg transition-colors">Subscribe</button>
+                </form>
+            </div>
+            <div class="footer-col"><h4 class="font-bold text-lg text-white mb-4">Resources</h4><ul class="space-y-3"><li><a href="#" class="hover:text-white transition-colors">Blog & News</a></li><li><a href="#" class="hover:text-white transition-colors">Help Center</a></li><li><a href="#" class="hover:text-white transition-colors">Glossary of Terms</a></li></ul></div>
+            <div class="footer-col"><h4 class="font-bold text-lg text-white mb-4">Company</h4><ul class="space-y-3"><li><a href="#about" class="hover:text-white transition-colors">About Us</a></li><li><a href="#" class="hover:text-white transition-colors">Why Choose Us</a></li><li><a href="#" class="hover:text-white transition-colors">Careers</a></li><li><a href="#" class="hover:text-white transition-colors">Press & Media</a></li></ul></div>
+            <div class="footer-col"><h4 class="font-bold text-lg text-white mb-4">Contact & Support</h4><ul class="space-y-3"><li><a href="tel:+918800873527" class="hover:text-white transition-colors">+91 8800873527</a></li><li><a href="mailto:info@kosheroptics.com" class="hover:text-white transition-colors">Support@kosheroptics.com</a></li><li class="text-gray-500">Delhi & Bhubaneswar</li></ul></div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-sm">
+            <p>© 2025 Kosher Optics. All right reserved</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white transition-colors" aria-label="Facebook"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg></a>
+                <a href="#" class="hover:text-white transition-colors" aria-label="Instagram"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664 4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"></path></svg></a>
+                <a href="https://www.linkedin.com/company/kosheropticstechnology/?lipi=urn%3Ali%3Apage%3Acompanies_company_index%3Bbc3965bb-9e43-461c-9f80-0a4105eb14b2" class="hover:text-white transition-colors" aria-label="LinkedIn"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a>
+                <a href="#" class="hover:text-white transition-colors" aria-label="X/Twitter"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.617l-5.21-6.817-6.044 6.817h-3.308l7.73-8.805-7.993-10.69h6.77l4.643 6.209 5.56-6.209zm-1.456 18.43h2.29l-10.08-13.32h-2.45l10.24 13.32z"></path></svg></a>
+            </div>
+            <div class="flex space-x-6 mt-4 md:mt-0"><a href="#" class="hover:text-white transition-colors">Privacy Policy</a><a href="#" class="hover:text-white transition-colors">Terms</a></div>
+        </div>
+    </div>
+</footer>
+
+<div id="form-success-toast" class="fixed bottom-5 right-5 bg-green-500 text-white py-3 px-6 rounded-lg shadow-lg opacity-0 transform translate-y-10">Message sent successfully!</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // FIX 1: Ensure the page always loads at the very top.
+        // This overrides the browser's default behavior of restoring the previous scroll position on refresh.
+        if (history.scrollRestoration) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        // Defer script initialization until the DOM is fully loaded
+        try { initMobileMenu(); } catch (e) { console.error("Menu Init Error:", e); }
+        try { initRippleEffect(); } catch (e) { console.error("Ripple Effect Error:", e); }
+        try { initImpactHeaderAnimation(); } catch(e) { console.error("Impact Header Error:", e); }
+        try { initImpactDashboard(); } catch (e) { console.error("Impact Dashboard Error:", e); }
+        try { initSwiperCarousel(); } catch (e) { console.error("Swiper Carousel Error:", e); }
+        try { initScrollAnimations(); } catch (e) { console.error("Scroll Animation Error:", e); }
+        try { initImpactLineAnimation(); } catch(e) { console.error("Impact Line Error:", e); }
+        try { initMap(); } catch (e) { console.error("Map Init Error:", e); }
+    });
+
+    function initMobileMenu() {
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuButton && mobileMenu) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+
+    function initRippleEffect() {
+        document.addEventListener('click', function (e) {
+            const target = e.target.closest('.ripple-effect, .service-card, .impact-card');
+            if (!target) return;
+            const rect = target.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+            ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+            ripple.classList.add('ripple');
+            if(target.classList.contains('service-card')) { ripple.style.zIndex = '2'; ripple.style.backgroundColor = 'rgba(0, 0, 0, 0.1)'; }
+            if(target.classList.contains('impact-card')) { ripple.style.backgroundColor = 'rgba(0, 0, 0, 0.05)'; }
+            const rippleHolder = target.querySelector('.ripple');
+            if (rippleHolder) rippleHolder.remove();
+            target.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    }
+
+    function initImpactHeaderAnimation() {
+        if (typeof Typed !== 'undefined' && document.getElementById('impact-subtitle')) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        new Typed('#impact-subtitle', {
+                            strings: ["From state to state, we're proud to be a trusted partner in public health, delivering clarity and vision through large-scale government partnerships."],
+                            typeSpeed: 20, startDelay: 300, showCursor: false, loop: false,
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.8 });
+            observer.observe(document.getElementById('impact-subtitle'));
+        }
+    }
+
+    function initImpactDashboard() {
+        if (typeof gsap === 'undefined') return;
+        const counters = document.querySelectorAll('[data-target]');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            gsap.to(counter, {
+                innerText: target, duration: 2, ease: 'power1.out', snap: { innerText: 1 },
+                formatter: value => Math.ceil(value).toLocaleString(),
+                scrollTrigger: { trigger: counter, start: 'top 85%', toggleActions: 'play none none none' }
+            });
+        });
+    }
+
+    function initSwiperCarousel() {
+        if (typeof Swiper !== 'undefined') {
+            new Swiper(".my-swiper", {
+                loop: true, speed: 6000, 
+                autoplay: { delay: 1, disableOnInteraction: false, pauseOnMouseEnter: true },
+                slidesPerView: 1.5, spaceBetween: 20, allowTouchMove: false, 
+                breakpoints: {
+                    640: { slidesPerView: 2, spaceBetween: 20 },
+                    1024: { slidesPerView: 3, spaceBetween: 30 },
+                    1280: { slidesPerView: 4, spaceBetween: 40 }
+                }
+            });
+        }
+    }
+    
+    function initScrollAnimations() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+        gsap.registerPlugin(ScrollTrigger);
+        const elements = document.querySelectorAll('.fade-element');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.15 });
+        elements.forEach((el) => observer.observe(el));
+    }
+
+    function initImpactLineAnimation() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || window.innerWidth < 1024) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const svg = document.getElementById('impact-connector-line'), path = document.getElementById('impact-path');
+        const cards = {
+            haryana: document.getElementById('card-haryana'), wb: document.getElementById('card-wb'),
+            punjab: document.getElementById('card-punjab'), odisha: document.getElementById('card-odisha'),
+        };
+        if (!svg || !path || !Object.values(cards).every(c => c)) return;
+
+        const updatePath = () => {
+            const containerRect = svg.getBoundingClientRect();
+            const getCenterBottom = (elem) => { const rect = elem.getBoundingClientRect(); return { x: rect.left + rect.width / 2 - containerRect.left, y: rect.bottom - containerRect.top }; };
+            const getCenterTop = (elem) => { const rect = elem.getBoundingClientRect(); return { x: rect.left + rect.width / 2 - containerRect.left, y: rect.top - containerRect.top }; };
+            const p0 = getCenterBottom(cards.haryana), p1 = getCenterTop(cards.wb), p2 = getCenterBottom(cards.wb);
+            const p3 = getCenterTop(cards.punjab), p4 = getCenterBottom(cards.punjab), p5 = getCenterTop(cards.odisha);
+            path.setAttribute('d', `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} M ${p2.x} ${p2.y} L ${p3.x} ${p3.y} M ${p4.x} ${p4.y} L ${p5.x} ${p5.y}`);
+            const pathLength = path.getTotalLength();
+            path.style.strokeDasharray = pathLength; path.style.strokeDashoffset = pathLength;
+        };
+        let timeout;
+        window.addEventListener('resize', () => { clearTimeout(timeout); timeout = setTimeout(updatePath, 100); });
+        setTimeout(updatePath, 100);
+        gsap.to(path, {
+          strokeDashoffset: 0, ease: "power1.inOut",
+          scrollTrigger: { trigger: "#impact", start: "top center", end: "center center", scrub: true }
+        });
+        gsap.from(".impact-card-dynamic", {
+            scrollTrigger: { trigger: "#impact", start: "top 70%" },
+            y: 60, opacity: 0, duration: 1, stagger: 0.25, ease: 'power3.out'
+        });
+    }
+
+    function initMap() {
+      if (typeof L === 'undefined') return;
+      
+      const map = L.map('map').setView([20.9517, 85.0985], 7);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+
+      // ==== FIX: Get references to the custom panel elements ====
+      const directionsPanel = document.getElementById('directions-panel');
+      const directionsName = document.getElementById('directions-name');
+      const directionsAddress = document.getElementById('directions-address');
+      const directionsLink = document.getElementById('directions-link');
+      const closeDirectionsBtn = document.getElementById('close-directions');
+      
+      const stores = [
+          { type: 'Office', coords: [28.5365, 77.2588], name: "Delhi Office", address: "D-175, First Floor, Okhla Industrial Area Phase-I, Delhi" },
+          { type: 'Office', coords: [20.2618, 85.8341], name: "Bhubaneswar Office", address: "Plot No- 84, Madhusudan Nagar, Unit 4, Bhubaneswar, Odisha 751001" },
+          { type: 'Warehouse', coords: [20.1478, 85.6983], name: "Khordha Warehouse", address: "PLOT NO-114, NEAR JANLA OUTPOST, PIN-752054, KHORDHA, ODISHA" },
+          { type: 'Warehouse', coords: [20.9322, 86.1580], name: "Jaraka Medicine Warehouse", address: "N.H-16, MAIN ROAD, JARAKA, PIN-755050, DIST-JAJPUR, ODISHA" },
+          { type: 'Store', coords: [20.9330, 85.1500], name: "Angul Store", address: "HEMASURAPADA, CHHENDIPADA ROAD, ANGUL, PIN-759001" },
+          { type: 'Store', coords: [20.5168, 85.5256], name: "Athagarh Store", address: "PLOT NO-1240, BIRAKISHORE PUR, ATHAGARH, CUTTACK, ODISHA" },
+          { type: 'Store', coords: [21.9348, 86.7269], name: "Baripada Store", address: "N.H 18, DAMODARPUR CHHAKA, BARIPADA, PIN-757003, ODISHA" },
+          { type: 'Store', coords: [21.1449, 86.4919], name: "Bhadrak Store", address: "AT-DAHANIGADIA CHHAK, PIN-756101, BHADRAK, ODISHA" },
+          { type: 'Store', coords: [20.3201, 85.8855], name: "Bhubaneswar Store", address: "PLOT NO165-/3812, KORADAKANTA ROAD, PIN-751006, BHUBANESWAR, ODISHA" },
+          { type: 'Store', coords: [20.4325, 86.4109], name: "Jagatsinghpur Store", address: "BADABAG, GANDHI CHHAK, JAGATSINGHPUR, PIN-754142, ODISHA" },
+          { type: 'Store', coords: [20.9999, 86.1388], name: "Jajpur Road Store", address: "PLOT NO-N1501/1510, LAXMI VIHAR, NAHAKA CHHAK, JAJPUR ROAD, PIN-755019, JAJPUR, ODISHA" },
+          { type: 'Store', coords: [21.6580, 87.0390], name: "Jaleswar Store", address: "PLOT NO-515, BADA BAZAR, INFRONT OF STATE BANK OF INDIA, JALESWAR, BALASORE, ODISHA" },
+          { type: 'Store', coords: [20.9322, 86.1580], name: "Jaraka Eye Store", address: "Ν.Η 16, ΜΑΙN ROAD, JARAKA, JAJPUR, PIN-755050, ODISHA" },
+          { type: 'Store', coords: [20.9455, 85.7458], name: "Kamakhyanagar Store", address: "PLOT NO-906, OLD BAR ASSOCIATION CAMPUS, KAMAKHYANAGAR, DHENKANAL, PIN-759018" },
+          { type: 'Store', coords: [21.7049, 86.1135], name: "Karanjia Store", address: "WORD NUMBER-1, GOLEI CHHAK, KARANJIA, PIN-757037, MAYURBHANJ, ODISHA" },
+          { type: 'Store', coords: [20.4851, 86.4258], name: "Kendrapara Store", address: "KAPALESWAR, GARAPUR, KENDRAPARA, PIN-754250, ODISHA" },
+          { type: 'Store', coords: [21.6353, 85.5954], name: "Keonjhar Store", address: "MEDICAL ROAD, CHURCH CHOWK, KEONJHAR, PIN-758001, ODISHA" },
+          { type: 'Store', coords: [20.1868, 85.6333], name: "Khordha Store", address: "MAITRI VIHAR, BADA SANKHA, NEAR D.H.H, KHORDHA, ODISHA" },
+          { type: 'Store', coords: [20.2552, 85.2285], name: "Nayagarh Store", address: "BARAMASI LANE, P.T.S CHHAKA, COLLEGE ROAD, PIN-752069, ODISHA" },
+          { type: 'Store', coords: [21.3387, 86.7413], name: "Soro Store", address: "UTTARESWAR, BADAKURI CHHAKA, NEAR HONDA SHOWROOM, SORO, PIN 756045" },
+          { type: 'Store', coords: [19.9542, 85.9408], name: "Teispur Store", address: "PLOT NO138-/67,AT/P.O- TEISPUR, PIN-752046, PURI, ODISHA" },
+          { type: 'Vision Center', coords: [20.8167, 86.2667], name: "Bari Vision Center", address: "ARANGABAD, BARI, PIN-755003, JAJPUR, ODISHA" },
+          { type: 'Vision Center', coords: [20.9833, 86.4833], name: "Dhamnagar Vision Center", address: "MEDICAL BAZAR, DHAMNAGAR, PIN-756117, ODISHA" },
+          { type: 'Vision Center', coords: [20.8833, 86.2500], name: "Mangalpur Vision Center", address: "MANGALPUR(NEAR INDIAN BANK), JAJPUR, PIN-755011" },
+          { type: 'Vision Center', coords: [20.7333, 86.3333], name: "Singhpur Vision Center", address: "NEAR BUS STAND, SINGHPUR, PIN-755016, ODISHA" },
+          { type: 'Vision Center', coords: [20.1250, 85.3400], name: "Sunakhala Vision Center", address: "LAXMI BAZAR, NEAR INDIAN PETROL PUMP, RAJSUNAKHALA, PIN-752065, NAYAGARH, ODISHA" },
+      ];
+      
+      const storeList = document.getElementById('store-list');
+      const typeColors = { 'Office': 'bg-purple-200 text-purple-800', 'Warehouse': 'bg-amber-200 text-amber-800', 'Store': 'bg-orange-200 text-orange-800', 'Vision Center': 'bg-pink-200 text-pink-800' };
+
+      // ==== FIX: Function to show and populate the directions panel ====
+      function showDirectionsPanel(store) {
+          const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.address)}`;
+          directionsName.textContent = store.name;
+          directionsAddress.textContent = store.address;
+          directionsLink.href = googleMapsUrl;
+          directionsPanel.classList.remove('hidden');
+          setTimeout(() => directionsPanel.classList.add('visible'), 10); // for transition
+          map.panTo(store.coords);
+      }
+
+      // ==== FIX: Function to hide the directions panel ====
+      function hideDirectionsPanel() {
+        directionsPanel.classList.remove('visible');
+        setTimeout(() => directionsPanel.classList.add('hidden'), 300); // match transition duration
+      }
+      closeDirectionsBtn.addEventListener('click', hideDirectionsPanel);
+
+      stores.forEach(function(store) {
+          var marker = L.marker(store.coords).addTo(map);
+
+          // ==== FIX: On marker click, show the custom panel instead of a popup ====
+          marker.on('click', () => {
+            showDirectionsPanel(store);
+          });
+          
+          var li = document.createElement('li');
+          li.className = 'border-b pb-3';
+          li.innerHTML = `<button class='text-left w-full p-3 rounded-lg hover:bg-orange-100 transition'><div class="flex justify-between items-center"><span class="font-bold text-gray-800">${store.name}</span><span class="text-xs font-semibold px-2 py-1 rounded-full ${typeColors[store.type] || ''}">${store.type}</span></div><p class="text-sm text-gray-600 mt-1">${store.address}</p></button>`;
+          
+          // ==== FIX: On list item click, center map and show panel ====
+          li.querySelector('button').addEventListener('click', () => { 
+            map.setView(store.coords, 14); 
+            showDirectionsPanel(store);
+          });
+          storeList.appendChild(li);
+      });
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+          var userCoords = [position.coords.latitude, position.coords.longitude];
+          L.marker(userCoords, {
+            icon: L.icon({ // Custom icon for user location
+                iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+                shadowSize: [41, 41]
+            })
+          }).addTo(map).bindPopup("<b>You are here</b>").openPopup();
+
+          // FIX 2: Removed code that automatically found and highlighted the nearest store on page load.
+          
+        }, () => console.warn("Geolocation access was denied by the user."));
+      }
+    }
+</script>
+
+<noscript>
+    <style>
+        .section-animate, .fade-element { opacity: 1 !important; transform: none !important; }
+    </style>
+</noscript>
+
+</body>
+</html>
